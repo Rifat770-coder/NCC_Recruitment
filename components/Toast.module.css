@@ -1,0 +1,22 @@
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 1rem 2.5rem 1rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  max-width: 90vw;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: slideIn 0.3s ease-out;
+}
+.error  { background: #fef2f2; color: #ef4444; border: 2px solid #fca5a5; }
+.success{ background: #f0fdf4; color: #10b981; border: 2px solid #6ee7b7; }
+.close {
+  position: absolute; top: 50%; right: 0.75rem; transform: translateY(-50%);
+  background: none; border: none; font-size: 1.25rem; cursor: pointer;
+  color: inherit; line-height: 1;
+}

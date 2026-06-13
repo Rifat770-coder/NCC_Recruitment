@@ -1,0 +1,87 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* ── Trigger button — matches existing input style ── */
+.trigger {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+.trigger:focus,
+.triggerOpen {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+.placeholder span,
+.placeholder {
+  color: var(--text-light);
+}
+
+/* ── Arrow icon ── */
+.arrow {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: transform 0.2s ease;
+}
+.arrowUp {
+  transform: rotate(180deg);
+}
+
+/* ── Dropdown list ── */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 9999;
+  list-style: none;
+  padding: 0.25rem 0;
+  margin: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  /* Ensure it never goes off-screen on mobile */
+  max-width: 100vw;
+}
+
+/* ── Option items ── */
+.option {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  user-select: none;
+}
+.option:hover {
+  background: var(--bg-secondary);
+}
+.optionSelected {
+  background: rgba(99, 102, 241, 0.08);
+  color: var(--primary);
+  font-weight: 600;
+}
+.optionSelected:hover {
+  background: rgba(99, 102, 241, 0.12);
+}

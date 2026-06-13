@@ -1,0 +1,289 @@
+/* ── Animated Background ── */
+.pageBackground {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+}
+.backgroundShapes { position: absolute; width: 100%; height: 100%; }
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  animation: float 20s infinite ease-in-out;
+}
+.shape1 { width: 500px; height: 500px; background: #818cf8; top: -10%; left: -10%; animation-delay: 0s; }
+.shape2 { width: 400px; height: 400px; background: #a78bfa; bottom: -10%; right: -10%; animation-delay: 5s; }
+.shape3 { width: 350px; height: 350px; background: #ec4899; top: 40%; left: 50%; animation-delay: 10s; }
+
+/* ── Container ── */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* ── Header ── */
+.pageHeader {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  padding: 2rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 2rem;
+  animation: slideDown 0.6s ease-out;
+}
+.brand { display: flex; align-items: center; gap: 1.5rem; }
+.logoModern { width: 80px; height: 80px; }
+.brandText h1 {
+  font-size: 2rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 0.25rem;
+}
+.brandText p { color: var(--text-secondary); font-size: 1rem; }
+
+/* ── Progress Steps ── */
+.progressSteps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  animation: slideDown 0.6s ease-out 0.2s backwards;
+}
+.stepWrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.step { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; opacity: 0.5; transition: all 0.3s ease; }
+.stepActive { opacity: 1; }
+.stepNumber {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--bg-tertiary); color: var(--text-secondary);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 1.125rem; transition: all 0.3s ease;
+}
+.stepActive .stepNumber {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white; box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+}
+.stepLabel { font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); text-align: center; }
+.stepActive .stepLabel { color: var(--primary); font-weight: 600; }
+.stepLine { width: 80px; height: 2px; background: var(--border); }
+
+/* ── Form Container ── */
+.formContainer { animation: slideUp 0.6s ease-out 0.4s backwards; }
+
+/* ── Form Cards ── */
+.formCard {
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(20px);
+  padding: 2.5rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255,255,255,0.8);
+  transition: all 0.3s ease;
+}
+.formCard:hover { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); transform: translateY(-2px); }
+.cardHeader { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--bg-tertiary); }
+.cardHeader h2 {
+  font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.cardHeader p { color: var(--text-secondary); font-size: 1rem; }
+
+/* ── Photo Upload ── */
+.photoUploadSection { display: flex; justify-content: center; margin-bottom: 2rem; }
+.photoPreviewContainer { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.photoPreview {
+  width: 160px; height: 180px;
+  border: 3px dashed var(--border);
+  border-radius: var(--radius-lg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--bg-secondary); overflow: hidden; transition: all 0.3s ease;
+}
+.photoPreview:hover { border-color: var(--primary); background: rgba(99,102,241,0.05); }
+.photoIcon { width: 48px; height: 48px; color: var(--text-light); stroke-width: 1.5; margin-bottom: 0.5rem; }
+.photoLabel { color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; }
+.photoUploadBtn {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white; border: none; border-radius: var(--radius-md);
+  font-weight: 600; font-size: 0.875rem; cursor: pointer;
+  transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+}
+.photoUploadBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(99,102,241,0.4); }
+.photoUploadBtn svg { width: 20px; height: 20px; stroke-width: 2; }
+
+/* ── Form Grid ── */
+.formGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.inputGroup { display: flex; flex-direction: column; gap: 0.5rem; }
+.fullWidth { grid-column: 1 / -1; }
+.inputGroup label { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.875rem; color: var(--text-primary); }
+.inputGroup label svg { width: 18px; height: 18px; color: var(--primary); stroke-width: 2; }
+.inputGroup input,
+.inputGroup select {
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 1rem; font-family: inherit;
+  color: var(--text-primary); background: white;
+  transition: all 0.3s ease;
+}
+.inputGroup input:focus,
+.inputGroup select:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+}
+.inputGroup input::placeholder { color: var(--text-light); }
+
+/* ── Skills Grid ── */
+.skillsGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.skillCard {
+  position: relative; padding: 1.25rem;
+  border: 2px solid var(--border); border-radius: var(--radius-lg);
+  background: white; cursor: pointer; transition: all 0.3s ease; overflow: hidden;
+}
+.skillCard::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.skillCard:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+.skillCardChecked { border-color: var(--primary); box-shadow: 0 4px 20px rgba(99,102,241,0.3); }
+.skillCardChecked::before { opacity: 1; }
+.skillCardChecked .skillContent { color: white; }
+.skillCardChecked .skillIcon { color: white; }
+.skillCardChecked .checkmark { opacity: 1; transform: scale(1); }
+.skillContent {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+  text-align: center; transition: color 0.3s ease;
+}
+.skillIcon { width: 32px; height: 32px; color: var(--primary); stroke-width: 2; transition: color 0.3s ease; }
+.skillContent span { font-weight: 600; font-size: 0.9375rem; }
+.checkmark {
+  position: absolute; top: 0.75rem; right: 0.75rem;
+  width: 24px; height: 24px; background: white; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.875rem; font-weight: bold; color: var(--primary);
+  opacity: 0; transform: scale(0); transition: all 0.3s ease; z-index: 2;
+}
+.othersCard { border-style: dashed; }
+.othersCard .skillContent { flex-direction: row; justify-content: flex-start; }
+.othersCard input[type="text"] {
+  flex: 1; padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 0.875rem; background: var(--bg-secondary); transition: all 0.3s ease;
+}
+.othersCard input[type="text"]:focus { outline: none; border-color: var(--primary); background: white; }
+
+/* ── Textarea Group ── */
+.textareaGroup { margin-top: 2rem; }
+.textareaGroup label {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-weight: 600; font-size: 0.875rem; color: var(--text-primary); margin-bottom: 0.75rem;
+}
+.textareaGroup label svg { width: 18px; height: 18px; color: var(--primary); stroke-width: 2; }
+.textareaGroup textarea {
+  width: 100%; padding: 1rem;
+  border: 2px solid var(--border); border-radius: var(--radius-md);
+  font-size: 1rem; font-family: inherit; color: var(--text-primary);
+  resize: vertical; min-height: 120px; transition: all 0.3s ease;
+}
+.textareaGroup textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+.textareaGroup textarea::placeholder { color: var(--text-light); }
+
+/* ── Submit ── */
+.submitContainer { margin-top: 2.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.btnSubmit {
+  display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+  padding: 1rem 3rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white; border: none; border-radius: var(--radius-xl);
+  font-weight: 700; font-size: 1.125rem; cursor: pointer;
+  transition: all 0.3s ease; box-shadow: 0 10px 25px rgba(99,102,241,0.4);
+  position: relative; overflow: hidden;
+}
+.btnSubmit::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+.btnSubmit:hover::before { left: 100%; }
+.btnSubmit:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(99,102,241,0.5); }
+.btnSubmit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.btnIcon { width: 24px; height: 24px; stroke-width: 2.5; }
+.loadingState {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: rgba(99,102,241,0.1); border-radius: var(--radius-md);
+  color: var(--primary); font-weight: 600;
+}
+.spinner {
+  width: 20px; height: 20px;
+  border: 3px solid rgba(99,102,241,0.2); border-top-color: var(--primary);
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+
+/* ── Footer ── */
+.pageFooter {
+  margin-top: 3rem; padding: 2rem; text-align: center;
+  background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl); box-shadow: var(--shadow);
+}
+.pageFooter p { color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem; }
+.footerNote { font-size: 0.75rem; color: var(--text-light); }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .container { padding: 1rem; }
+  .pageHeader { padding: 1.5rem; }
+  .brand { flex-direction: column; text-align: center; gap: 1rem; }
+  .brandText h1 { font-size: 1.5rem; }
+
+  /* ── Progress steps: all 3 in ONE row ── */
+  .progressSteps {
+    padding: 0.875rem 0.75rem;
+    flex-wrap: nowrap;
+    gap: 0.2rem;
+  }
+  .stepWrapper {
+    gap: 0.2rem;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .step { gap: 0.25rem; min-width: 0; }
+  .stepNumber { width: 34px; height: 34px; font-size: 0.8rem; flex-shrink: 0; }
+  .stepLabel { font-size: 0.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70px; }
+  .stepLine { width: 16px; flex-shrink: 0; }
+
+  .formCard { padding: 1.25rem; }
+  .cardHeader h2 { font-size: 1.4rem; }
+  .formGrid { grid-template-columns: 1fr; gap: 1rem; }
+  .fullWidth { grid-column: 1; }
+
+  /* ── Skills grid: 3 columns on mobile ── */
+  .skillsGrid { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+  .skillCard { padding: 0.75rem 0.4rem; }
+  .skillIcon { width: 22px; height: 22px; }
+  .skillContent span { font-size: 0.65rem; line-height: 1.2; }
+  .checkmark { width: 16px; height: 16px; font-size: 0.6rem; top: 0.3rem; right: 0.3rem; }
+
+  .btnSubmit { padding: 0.875rem 2rem; font-size: 1rem; width: 100%; }
+}

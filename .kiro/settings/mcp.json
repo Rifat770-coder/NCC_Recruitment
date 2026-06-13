@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "appwrite": {
+      "command": "uvx",
+      "args": ["mcp-server-appwrite@latest"],
+      "env": {
+        "APPWRITE_PROJECT_ID": "6a2d93980027c24ddb83",
+        "APPWRITE_API_KEY": "standard_e9deba48c08a45d3558f74cea866d74d43c73d5e9634f18a7146a2949c449b5dbab4638faac876fec63d7c0dcd81b6a2f39a09b4ee289fc7f4e9da36a008bd085231ff00f3d0c7bd0529d54be9f078b47faae633e2f2d9b37254f1ec4dc8c167e7b3192985db34757a4c8113236a283b93fa1d0e33feae035e96d839f5b6a0be",
+        "APPWRITE_ENDPOINT": "https://fra.cloud.appwrite.io/v1"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
